@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAYO Academic Hub — Our Knowledge. Our Future.</title>
+  <meta name="description" content="HAYO Academic Hub: Ethiopian Grade 10 New Curriculum Textbook Library, Examination Archive, and AI Question Center." />
+
+  <!-- Lightweight Google Font with instant system font fallback for low-speed internet & Android devices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (Midnight Navy, Electric Cyan, Violet)
+       ========================================================================== */
+    :root {
+      --bg-midnight: #070B19;
+      --bg-surface: #0F172A;
+      --bg-surface-elevated: #162038;
+      --bg-glass: rgba(15, 23, 42, 0.82);
+
+      --cyan-primary: #06B6D4;
+      --cyan-bright: #22D3EE;
+      --cyan-glow: rgba(6, 182, 212, 0.18);
+
+      --violet-primary: #7C3AED;
+      --violet-bright: #A855F7;
+      --violet-glow: rgba(124, 58, 237, 0.22);
+
+      --emerald-ok: #10B981;
+      --amber-warn: #F59E0B;
+      --rose-err: #F43F5E;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-cyan: rgba(34, 211, 238, 0.35);
+      --border-violet: rgba(168, 85, 247, 0.35);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --transition-fast: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES (Lightweight, Low-Bandwidth Friendly)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      background-color: var(--bg-midnight);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(124, 58, 237, 0.13) 0%, transparent 45%),
+        linear-gradient(180deg, #070B19 0%, #090F22 100%);
+      background-attachment: fixed;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-midnight);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--cyan-primary);
+    }
+
+    /* ==========================================================================
+       3. LAYOUT & UTILITY CLASSES
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 1.5rem; }
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--cyan-bright) 0%, #818CF8 52%, var(--violet-bright) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-cyan);
+      box-shadow: 0 12px 32px -12px rgba(6, 182, 212, 0.22);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.68rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all var(--transition-fast);
+      min-height: 44px; /* Touch target compliance */
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan-primary), var(--violet-primary));
+      color: #FFFFFF;
+      box-shadow: 0 4px 18px rgba(6, 182, 212, 0.28);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.09);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.36);
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan-bright);
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    .btn-outline-cyan {
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan-bright);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    .btn-outline-cyan:hover {
+      background: rgba(6, 182, 212, 0.18);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-cyan {
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--cyan-bright);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+
+    .badge-violet {
+      background: rgba(124, 58, 237, 0.16);
+      color: #C4B5FD;
+      border: 1px solid rgba(168, 85, 247, 0.32);
+    }
+
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.14);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
+    .badge-muted {
+      background: rgba(100, 116, 139, 0.16);
+      color: #CBD5E1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    /* ==========================================================================
+       4. STICKY NAVIGATION BAR & MOBILE DRAWER
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 25, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan-primary), var(--violet-primary));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.35);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+      .mobile-menu-btn { display: none !important; }
+    }
+
+    .nav-link {
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-link.active {
+      color: var(--cyan-bright);
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+    }
+
+    .mobile-menu-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 1rem;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      animation: fadeSlideDown 200ms ease-out;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       5. VIEW SECTIONS & TRANSITIONS
+       ========================================================================== */
+    main {
+      flex: 1;
+      padding-bottom: 4rem;
+    }
+
+    .page-view {
+      display: none;
+      animation: viewFadeIn 260ms ease-out;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       6. HOMEPAGE HERO & THREE PILLAR CARDS
+       ========================================================================== */
+    .hero-section {
+      padding: 3.25rem 0 2.5rem;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .hero-section { padding: 4.5rem 0 3.25rem; }
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.85fr;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.6vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      margin: 0.9rem 0 0.75rem;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 600;
+      color: var(--cyan-bright);
+      letter-spacing: 0.01em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 60ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .hero-telemetry {
+      padding: 1.5rem;
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.92), rgba(22, 32, 56, 0.85));
+      border: 1px solid var(--border-cyan);
+      border-radius: var(--radius-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-telemetry::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -30%;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 1.1rem;
+    }
+
+    .stat-box {
+      background: rgba(7, 11, 25, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--cyan-bright);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    /* Pillar Cards Grid */
+    .pillars-section {
+      padding-top: 1rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 65ch;
+      margin-top: 0.25rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      gap: 1.35rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .pillars-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .pillar-card {
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .pillar-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    .pillar-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pillar-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.84rem;
+      color: #CBD5E1;
+    }
+
+    .pillar-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       7. FILTER BARS & FORM CONTROLS
+       ========================================================================== */
+    .control-bar {
+      display: grid;
+      gap: 0.85rem;
+      grid-template-columns: 1fr;
+      padding: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .control-bar.cols-3 { grid-template-columns: 1.4fr 1fr 1fr; }
+      .control-bar.cols-4 { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .input-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.62rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 11, 25, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      min-height: 42px;
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--cyan-bright);
+    }
+
+    /* ==========================================================================
+       8. PILLAR 1: TEXTBOOK LIBRARY STYLES
+       ========================================================================== */
+    .subjects-grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 680px) {
+      .subjects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1040px) {
+      .subjects-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .subject-card {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .subject-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .subject-code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--cyan-bright);
+      font-weight: 600;
+    }
+
+    .subject-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .chapter-preview {
+      background: rgba(7, 11, 25, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.8rem;
+    }
+
+    .chapter-preview-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .chapter-mini-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      color: #CBD5E1;
+    }
+
+    .chapter-mini-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .unit-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(124, 58, 237, 0.2);
+      color: #C4B5FD;
+      flex-shrink: 0;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.4rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       9. PILLAR 2: EXAMINATION ARCHIVE STYLES
+       ========================================================================== */
+    .transparency-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-md);
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid var(--border-violet);
+      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+      color: #E2E8F0;
+    }
+
+    .exam-grid {
+      display: grid;
+      gap: 1.15rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .exam-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .exam-card {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .exam-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .exam-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .exam-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       10. PILLAR 3: AI QUESTION CENTER STYLES
+       ========================================================================== */
+    .ai-layout {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 980px) {
+      .ai-layout {
+        grid-template-columns: 1.65fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    .ai-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid var(--border-cyan);
+      margin-bottom: 1.25rem;
+      font-size: 0.84rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber-warn);
+      display: inline-block;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    .quiz-config-panel {
+      padding: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .quiz-config-grid {
+      display: grid;
+      gap: 0.85rem;
+      grid-template-columns: 1fr;
+      margin-bottom: 1.15rem;
+    }
+
+    @media (min-width: 600px) {
+      .quiz-config-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(7, 11, 25, 0.85);
+      padding: 0.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mode-btn {
+      padding: 0.5rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--cyan-primary), var(--violet-primary));
+      color: #FFFFFF;
+    }
+
+    .quiz-stage {
+      padding: 1.5rem;
+    }
+
+    .quiz-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .timer-pill {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: rgba(245, 158, 11, 0.14);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 25, 0.75);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      transition: all var(--transition-fast);
+      min-height: 48px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--cyan-bright);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      border-color: var(--emerald-ok);
+      background: rgba(16, 185, 129, 0.16);
+      color: #ECFDF5;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--rose-err);
+      background: rgba(244, 63, 94, 0.16);
+      color: #FFF1F2;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .explanation-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: rgba(6, 182, 212, 0.09);
+      border-left: 4px solid var(--cyan-bright);
+      font-size: 0.9rem;
+    }
+
+    /* Leaderboard Card */
+    .leaderboard-card {
+      padding: 1.35rem;
+    }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .lb-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 11, 25, 0.7);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+    }
+
+    .lb-rank {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      width: 26px;
+      color: var(--cyan-bright);
+    }
+
+    /* ==========================================================================
+       11. MODALS & TOAST NOTIFICATIONS (No alert/confirm dialogs)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 6, 16, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: viewFadeIn 180ms ease-out;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-cyan);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-width: calc(100vw - 2.5rem);
+    }
+
+    .toast {
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-cyan);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      animation: fadeSlideDown 200ms ease-out;
+    }
+
+    /* ==========================================================================
+       12. FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(7, 11, 25, 0.94);
+      padding: 2.5rem 0 2rem;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 1.75rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1.2fr; }
+    }
+
+    .footer-bottom {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand-logo" data-route="home">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <span>HAYO</span> <span class="gradient-text">Academic Hub</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-route="home">Home</a>
+        <a href="#library" class="nav-link" data-route="library">Textbook Library</a>
+        <a href="#archive" class="nav-link" data-route="archive">Examination Archive</a>
+        <a href="#ai-center" class="nav-link" data-route="ai-center">AI Question Center</a>
+      </nav>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button id="mobileMenuToggle" class="mobile-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#home" class="nav-link active" data-route="home">Home</a>
+      <a href="#library" class="nav-link" data-route="library">Textbook Library</a>
+      <a href="#archive" class="nav-link" data-route="archive">Examination Archive</a>
+      <a href="#ai-center" class="nav-link" data-route="ai-center">AI Question Center</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         VIEW 1: HOMEPAGE
+         ====================================================================== -->
+    <section id="view-home" class="page-view active">
+      <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+          <div class="hero-grid">
+            <div>
+              <span class="badge badge-cyan">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                Ethiopian New Curriculum • Grade 10
+              </span>
+              <h1 class="hero-title">
+                HAYO <span class="gradient-text">Academic Hub</span>
+              </h1>
+              <p class="hero-tagline">“Our Knowledge. Our Future.”</p>
+              <p class="hero-desc">
+                A fast, distraction-free digital academic companion built specifically for Ethiopian Grade 10 students. Explore New Curriculum subject chapters, review structured examination archives, and sharpen your mastery through interactive practice questions.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-route="library">
+                  Explore Textbook Library
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+                <button class="btn btn-secondary" data-route="ai-center">
+                  Start Practice Questions
+                </button>
+              </div>
+            </div>
+
+            <!-- Academic Hub Overview Card -->
+            <aside class="hero-telemetry" aria-label="Platform Overview">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                <span style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.05em;">Stage 1 Platform Core</span>
+                <span class="badge badge-emerald">Lightweight • Android Ready</span>
+              </div>
+              <p style="font-size:0.9rem;color:#CBD5E1;margin-top:0.65rem;">
+                Focused strictly on three academic pillars aligned with the Ministry of Education (MoE) Ethiopia Grade 10 curriculum framework.
+              </p>
+              <div class="stat-row">
+                <div class="stat-box">
+                  <div class="stat-value">10</div>
+                  <div class="stat-label">Grade 10 Subjects</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-value">3</div>
+                  <div class="stat-label">Core Academic Pillars</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-value">68+</div>
+                  <div class="stat-label">Curriculum Units Indexed</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-value">100%</div>
+                  <div class="stat-label">Transparent Labeling</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Three Prominent Feature Cards -->
+        <div class="pillars-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Three Pillars of Grade 10 Excellence</h2>
+              <p class="section-subtitle">Select any academic pillar below to open subject textbooks, examination archives, or interactive practice sessions.</p>
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <!-- Pillar Card 1 -->
+            <article class="glass-card pillar-card" data-route="library" tabindex="0" role="button" aria-label="Open Textbook Library">
+              <div>
+                <div class="pillar-icon" style="background:rgba(6,182,212,0.16);color:var(--cyan-bright);border:1px solid var(--border-cyan);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <h3>1. Textbook Library</h3>
+                <p>Complete subject directory and chapter outlines following the Ethiopian Grade 10 New Curriculum, with verified portal links and admin resource controls.</p>
+                <ul class="pillar-list">
+                  <li><span style="color:var(--cyan-bright);">✓</span> All 10 Grade 10 subjects & unit outlines</li>
+                  <li><span style="color:var(--cyan-bright);">✓</span> Legitimate MoE portal references & status tags</li>
+                  <li><span style="color:var(--cyan-bright);">✓</span> Built-in Admin Resource Manager</li>
+                </ul>
+              </div>
+              <span class="btn btn-outline-cyan" style="width:100%;">Open Textbook Library →</span>
+            </article>
+
+            <!-- Pillar Card 2 -->
+            <article class="glass-card pillar-card" data-route="archive" tabindex="0" role="button" aria-label="Open Examination Archive">
+              <div>
+                <div class="pillar-icon" style="background:rgba(124,58,237,0.18);color:#C4B5FD;border:1px solid var(--border-violet);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <h3>2. Examination Archive</h3>
+                <p>Organized Grade 10 school exam structures, EUEE foundation prep, and sample practice papers filtered by subject, type, year, and topic.</p>
+                <ul class="pillar-list">
+                  <li><span style="color:#C4B5FD;">✓</span> Clear Past Exam vs. Sample Practice badges</li>
+                  <li><span style="color:#C4B5FD;">✓</span> Interactive paper viewer & answer keys</li>
+                  <li><span style="color:#C4B5FD;">✓</span> Strict authenticity & verification status</li>
+                </ul>
+              </div>
+              <span class="btn btn-outline-cyan" style="width:100%;">Open Examination Archive →</span>
+            </article>
+
+            <!-- Pillar Card 3 -->
+            <article class="glass-card pillar-card" data-route="ai-center" tabindex="0" role="button" aria-label="Open AI Question Center">
+              <div>
+                <div class="pillar-icon" style="background:rgba(16,185,129,0.16);color:#6EE7B7;border:1px solid rgba(16,185,129,0.35);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <h3>3. AI Question Center</h3>
+                <p>Interactive multiple-choice practice studio with topic selection, difficulty tiers, step-by-step explanations, and timed challenge mode.</p>
+                <ul class="pillar-list">
+                  <li><span style="color:#6EE7B7;">✓</span> Instant feedback & detailed explanations</li>
+                  <li><span style="color:#6EE7B7;">✓</span> Timed Challenge Mode & local leaderboard</li>
+                  <li><span style="color:#6EE7B7;">✓</span> Backend-ready AI adapter architecture</li>
+                </ul>
+              </div>
+              <span class="btn btn-outline-cyan" style="width:100%;">Enter AI Question Center →</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: PILLAR 1 — TEXTBOOK LIBRARY
+         ====================================================================== -->
+    <section id="view-library" class="page-view">
+      <div class="container" style="padding-top:2.25rem;">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-cyan" style="margin-bottom:0.45rem;">Pillar 1 • Ethiopian New Curriculum</span>
+            <h2 class="section-title">Grade 10 Textbook Library</h2>
+            <p class="section-subtitle">Browse Grade 10 subjects, unit breakdowns, official Ministry of Education portal references, and administrator-linked PDF resources.</p>
+          </div>
+          <button id="openAdminModalBtn" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Admin Resource Manager
+          </button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="glass-card control-bar cols-3">
+          <div class="input-group">
+            <label for="libSearchInput" class="input-label">Search Subject or Chapter</label>
+            <input type="search" id="libSearchInput" class="form-control" placeholder="e.g. Trigonometry, Genetics, Physics, Unit 3..." />
+          </div>
+          <div class="input-group">
+            <label for="libStreamFilter" class="input-label">Academic Stream / Group</label>
+            <select id="libStreamFilter" class="form-control">
+              <option value="ALL">All Grade 10 Subjects</option>
+              <option value="STEM">Natural Sciences & Mathematics</option>
+              <option value="SOCIAL">Social Sciences & Humanities</option>
+              <option value="LANGUAGE_ICT">Languages & ICT</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="libStatusFilter" class="input-label">Resource Link Status</label>
+            <select id="libStatusFilter" class="form-control">
+              <option value="ALL">All Resource States</option>
+              <option value="LINKED">Official / Admin PDF Linked</option>
+              <option value="PORTAL">MoE Portal Reference Only</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Subjects Grid -->
+        <div id="subjectsGrid" class="subjects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: PILLAR 2 — EXAMINATION ARCHIVE
+         ====================================================================== -->
+    <section id="view-archive" class="page-view">
+      <div class="container" style="padding-top:2.25rem;">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-violet" style="margin-bottom:0.45rem;">Pillar 2 • Assessment & EUEE Foundation</span>
+            <h2 class="section-title">Grade 10 Examination Archive</h2>
+            <p class="section-subtitle">Explore historical exam records, regional/school assessment outlines, and clearly labeled sample preparation papers.</p>
+          </div>
+        </div>
+
+        <!-- Academic Integrity Notice -->
+        <div class="transparency-banner" role="note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div>
+            <strong>Academic Authenticity Policy:</strong> HAYO Academic Hub strictly separates <em>Past Examination Records</em> from <em>Sample Practice Sets</em>. Official past PDFs are only marked downloadable when verified files are linked; otherwise, structured topic blueprints and transparent sample sets are provided for study.
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="glass-card control-bar cols-4">
+          <div class="input-group">
+            <label for="examSearchInput" class="input-label">Search Title or Topic</label>
+            <input type="search" id="examSearchInput" class="form-control" placeholder="e.g. Algebra, Mechanics, EUEE..." />
+          </div>
+          <div class="input-group">
+            <label for="examSubjectFilter" class="input-label">Subject</label>
+            <select id="examSubjectFilter" class="form-control">
+              <option value="ALL">All Subjects</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="examTypeFilter" class="input-label">Material Classification</label>
+            <select id="examTypeFilter" class="form-control">
+              <option value="ALL">All Material Types</option>
+              <option value="PAST_EXAM">Past Exam Record</option>
+              <option value="SAMPLE_PRACTICE">Sample Practice Set</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="examYearFilter" class="input-label">Academic Year (E.C. / G.C.)</label>
+            <select id="examYearFilter" class="form-control">
+              <option value="ALL">All Years</option>
+              <option value="2017 E.C. (2024/25)">2017 E.C. (2024/25)</option>
+              <option value="2016 E.C. (2023/24)">2016 E.C. (2023/24)</option>
+              <option value="2015 E.C. (2022/23)">2015 E.C. (2022/23)</option>
+              <option value="New Curriculum">New Curriculum Blueprint</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Exam Cards Grid -->
+        <div id="examGrid" class="exam-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: PILLAR 3 — AI QUESTION CENTER
+         ====================================================================== -->
+    <section id="view-ai-center" class="page-view">
+      <div class="container" style="padding-top:2.25rem;">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-emerald" style="margin-bottom:0.45rem;">Pillar 3 • Interactive Assessment Studio</span>
+            <h2 class="section-title">AI Question Center</h2>
+            <p class="section-subtitle">Practice Ethiopian Grade 10 curriculum questions with instant feedback, detailed explanations, and timed challenge sessions.</p>
+          </div>
+        </div>
+
+        <!-- Transparent Engine Status Indicator -->
+        <div class="ai-status-bar">
+          <div style="display:flex;align-items:center;gap:0.6rem;">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span><strong>Engine Mode:</strong> Offline Sample Bank Active <em>(Demo Mode — No Live AI API Connected)</em></span>
+          </div>
+          <span class="badge badge-muted">HayoAIService v1.0 • Backend Endpoint Ready</span>
+        </div>
+
+        <div class="ai-layout">
+          <!-- Left Column: Config & Interactive Quiz Stage -->
+          <div>
+            <!-- Configuration Panel -->
+            <div class="glass-card quiz-config-panel">
+              <div class="quiz-config-grid">
+                <div class="input-group">
+                  <label for="quizSubjectSelect" class="input-label">1. Select Subject</label>
+                  <select id="quizSubjectSelect" class="form-control"></select>
+                </div>
+                <div class="input-group">
+                  <label for="quizTopicSelect" class="input-label">2. Select Curriculum Topic</label>
+                  <select id="quizTopicSelect" class="form-control"></select>
+                </div>
+                <div class="input-group">
+                  <label for="quizDifficultySelect" class="input-label">3. Difficulty Level</label>
+                  <select id="quizDifficultySelect" class="form-control">
+                    <option value="ALL">Mixed Difficulty</option>
+                    <option value="Foundation">Foundation (Recall & Basics)</option>
+                    <option value="Standard">Standard (Grade 10 Exam Level)</option>
+                    <option value="Challenge">Challenge (EUEE Foundation)</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label class="input-label">4. Session Mode</label>
+                  <div class="mode-toggle" role="group" aria-label="Quiz Mode">
+                    <button type="button" id="modePracticeBtn" class="mode-btn active" data-mode="practice">Practice Mode</button>
+                    <button type="button" id="modeChallengeBtn" class="mode-btn" data-mode="challenge">Timed Challenge</button>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <span style="font-size:0.8rem;color:var(--text-secondary);">
+                  Questions are clearly labeled from the verified Grade 10 Sample Question Bank.
+                </span>
+                <button id="startQuizBtn" class="btn btn-primary">
+                  Start Session
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Quiz Stage -->
+            <div id="quizStage" class="glass-card quiz-stage">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Right Column: Local Session Leaderboard -->
+          <aside class="glass-card leaderboard-card" aria-label="Session Leaderboard">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+              <h3 style="font-size:1.05rem;font-weight:700;">Challenge Leaderboard</h3>
+              <span class="badge badge-amber">Local Device Only</span>
+            </div>
+            <p style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.35rem;">
+              Scores below are stored locally in your browser session (no cloud sync or online user accounts active in Stage 1).
+            </p>
+
+            <!-- Student Name Input for Challenge Score Recording -->
+            <div class="input-group" style="margin-top:0.9rem;">
+              <label for="studentAliasInput" class="input-label">Your Display Alias (Local)</label>
+              <input type="text" id="studentAliasInput" class="form-control" maxlength="24" placeholder="e.g. Abebe_G10" value="Grade10_Scholar" />
+            </div>
+
+            <div id="leaderboardList" class="lb-list"></div>
+
+            <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:0.75rem;color:var(--text-muted);">Ready for Stage 2 API sync</span>
+              <button id="resetLeaderboardBtn" class="btn btn-secondary btn-sm">Clear Local Scores</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MODAL 1: TEXTBOOK CHAPTERS & RESOURCE VIEWER
+       ======================================================================== -->
+  <div id="subjectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="subjectModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="subjectModalCode" class="badge badge-cyan" style="margin-bottom:0.35rem;"></span>
+          <h3 id="subjectModalTitle" style="font-size:1.3rem;font-weight:700;"></h3>
+        </div>
+        <button class="btn btn-secondary btn-sm" data-close-modal="subjectModal" aria-label="Close modal">✕ Close</button>
+      </div>
+      <div id="subjectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: ADMIN RESOURCE MANAGER (Textbook Links & Updates)
+       ======================================================================== -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-violet" style="margin-bottom:0.35rem;">Administrator Configuration</span>
+          <h3 id="adminModalTitle" style="font-size:1.25rem;font-weight:700;">Textbook Resource Link Manager</h3>
+        </div>
+        <button class="btn btn-secondary btn-sm" data-close-modal="adminModal" aria-label="Close modal">✕ Close</button>
+      </div>
+
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:1rem;">
+        Attach or update legitimate PDF URLs or external Ministry of Education / Regional Education Bureau links for any Grade 10 subject. Changes persist locally on this device and are structured for backend API synchronization.
+      </p>
+
+      <form id="adminResourceForm" style="display:flex;flex-direction:column;gap:0.9rem;">
+        <div class="input-group">
+          <label for="adminSubjectSelect" class="input-label">Select Grade 10 Subject</label>
+          <select id="adminSubjectSelect" class="form-control" required></select>
+        </div>
+
+        <div class="input-group">
+          <label for="adminPdfUrlInput" class="input-label">Official PDF or Textbook Download URL (Leave blank if unavailable)</label>
+          <input type="url" id="adminPdfUrlInput" class="form-control" placeholder="https://..." />
+        </div>
+
+        <div class="input-group">
+          <label for="adminResourceLabelInput" class="input-label">Resource Source Label</label>
+          <input type="text" id="adminResourceLabelInput" class="form-control" placeholder="e.g. MoE Official Student Textbook PDF (2023 Edition)" />
+        </div>
+
+        <div class="input-group">
+          <label for="adminNoteInput" class="input-label">Administrator Note for Students</label>
+          <textarea id="adminNoteInput" class="form-control" rows="2" placeholder="Optional note about file size or edition..."></textarea>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0.65rem;margin-top:0.5rem;">
+          <button type="button" id="resetAdminDefaultsBtn" class="btn btn-secondary">Reset Defaults</button>
+          <button type="submit" class="btn btn-primary">Save Resource Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: EXAMINATION PAPER & ANSWER KEY VIEWER
+       ======================================================================== -->
+  <div id="examModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div id="examModalBadges" style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.4rem;"></div>
+          <h3 id="examModalTitle" style="font-size:1.25rem;font-weight:700;"></h3>
+        </div>
+        <button class="btn btn-secondary btn-sm" data-close-modal="examModal" aria-label="Close modal">✕ Close</button>
+      </div>
+      <div id="examModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       PROFESSIONAL FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom:0.65rem;">
+            <div class="brand-emblem" style="width:32px;height:32px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <span>HAYO <span class="gradient-text">Academic Hub</span></span>
+          </div>
+          <p style="font-size:0.88rem;color:var(--text-secondary);max-width:44ch;">
+            <strong>“Our Knowledge. Our Future.”</strong><br />
+            Empowering Ethiopian Grade 10 learners with structured New Curriculum textbooks, transparent examination archives, and interactive practice tools.
+          </p>
+        </div>
+
+        <div>
+          <h4 style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-primary);margin-bottom:0.75rem;">Academic Pillars</h4>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.45rem;font-size:0.88rem;color:var(--text-secondary);">
+            <li><a href="#home" data-route="home">Home Overview</a></li>
+            <li><a href="#library" data-route="library">Grade 10 Textbook Library</a></li>
+            <li><a href="#archive" data-route="archive">Examination Archive</a></li>
+            <li><a href="#ai-center" data-route="ai-center">AI Question Center</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-primary);margin-bottom:0.75rem;">Stage 1 Transparency Notice</h4>
+          <p style="font-size:0.82rem;color:var(--text-secondary);line-height:1.55;">
+            Aligned with the Ethiopian Grade 10 New Curriculum. Sample practice sets and offline sample questions are clearly labeled. Official PDF links are never fabricated and require verified administrator URLs.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 HAYO Academic Hub • Ethiopian Grade 10 Platform (Stage 1)</span>
+        <span>Optimized for Mobile & Low-Bandwidth Access</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       APPLICATION JAVASCRIPT (Modular, Clean, Extensible Architecture)
+       ======================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * MODULE 1: ETHIOPIAN GRADE 10 NEW CURRICULUM DATA STORE
+     * ========================================================================
+     * Structured cleanly so Stage 2 can replace static arrays with REST/GraphQL
+     * API responses without altering UI rendering logic.
+     */
+    const DEFAULT_TEXTBOOKS = [
+      {
+        id: 'math-10',
+        code: 'MATH-10',
+        subject: 'Mathematics',
+        stream: 'STEM',
+        unitsCount: 7,
+        moePortalUrl: 'https://moe.gov.et',
+        customPdfUrl: '',
+        resourceLabel: 'Official MoE Portal Reference (Direct PDF Pending Admin Upload)',
+        adminNote: 'Follows the Ethiopian New Curriculum Grade 10 Mathematics Student Textbook.',
+        chapters: [
+          'Unit 1: Relations and Functions',
+          'Unit 2: Polynomial Functions',
+          'Unit 3: Exponential and Logarithmic Functions',
+          'Unit 4: Trigonometric Functions',
+          'Unit 5: Circles',
+          'Unit 6: Solid Figures',
+          'Unit 7: Coordinate Geometry'
+        ]
+      },
+      {
+        id: 'phys-10',
+        code: 'PHYS-10',
+        subject: 'Physics',
+        stream: 'STEM',
+        unitsCount: 6,
+        moePortalUrl: 'https://moe.gov.et',
+        customPdfUrl: '',
+        resourceLabel: 'Official MoE Portal Reference (Direct PDF Pending Admin Upload)',
+        adminNote: 'Covers vector quantities, uniformly accelerated motion, elasticity, and electromagnetism.',
+        chapters: [
+          'Unit 1: Vector Quantities',
+          'Unit 2: Uniformly Accelerated Motion',
+          'Unit 3: Elasticity and Static Equilibrium of Rigid Body',
+          'Unit 4: Static and Current Electricity',
+          'Unit 5: Magnetism',
+          'Unit 6: Electromagnetic Waves and Geometrical Optics'
+        ]
+      },
+      {
+        id: 'chem-10',
+        code: 'CHEM-10',
+        subject: 'Chemistry',
+        stream: 'STEM',
+        unitsCount: 6,
+        moePortalUrl: 'https://moe.gov.et',
+        customPdfUrl: '',
+        resourceLabel: 'Official MoE Portal Reference (Direct PDF Pending Admin Upload)',
+        adminNote: 'Aligned with the new Grade 10 Chemistry syllabus including electrochemistry and polymers.',
+        chapters: [
+          'Unit 1: Chemical Reactions and Stoichiometry',
+          'Unit 2: Solutions',
+          'Unit 3: Important Inorganic Compounds',
+          'Unit 4: Energy Changes and Electrochemistry',
+          'Unit 5: Metals and Nonmetals',
+          'Unit 6: Hydrocarbons and Their Natural Sources'
+        ]
+      },
+      {
+        id: 'bio-10',
+        code: 'BIO-10',
+        subject: 'Biology',
+        stream: 'STEM',
+        unitsCount: 6,
+        moePortalUrl: 'https://moe.gov.et',
+        customPdfUrl: '',
+        resourceLabel: 'Official MoE Portal Reference (Direct PDF Pending Admin Upload)',
+        adminNote: 'Focuses on sub-fields of biology, plants, biochemical molecules, cell reproduction, and human biology.',
+        chapters: [
+          'Unit 1: Sub-fields of Biology',
+          'Unit 2: Plants',
+          'Unit 3: Biochemical Molecules',
+          'Unit 4: Cell Reproduction',
+          'Unit 5: Human Biology',
+          'Unit 6: Ecological Interaction'
+        ]
+      },
+      {
+        id: 'eng-10',
+        code: 'ENG-10',
+        subject: 'English',
+        stream: 'LANGUAGE_ICT',
+        unitsCount: 10,
+        moePortalUrl: 'https://moe.gov.et',
+        customPdfUrl: '',
+        resourceLabel: 'Official MoE Portal Reference (Direct PDF Pending Admin Upload)',
+        adminNote: 'Develops academic reading, grammar, listening, speaking, and essay writing skills.',
+        chapters: [
+          'Unit 1: Population Growth',
+          'Unit 2: Travel Behaviors',
+          'Unit 3: Punctuality',
+          'Unit 4: Tourist Attractions',
+          'Unit 5: Honey Processing',
+          'Unit 6: Migration',
+          'Unit 7: Branding Ethiopia and National Identity',
+          'Unit 8: The Healing Power of Plants',
+          'Unit 9: Multilingualism',
+          'Unit 10: Digital Versus Satellite Television'
+        ]
+      },
+      {
+        id: 'geo-10',
+        code: 'GEO-10',
+        subject: 'Geography',
+        stream: 'SOCIAL',
+        unitsCount: 8,
+        moePortalUrl: 'https://moe.gov.et',
+        customPdfUrl: '',
+        resourceLabel: 'Official MoE Portal Reference (Direct PDF Pending Admin Upload)',
+        adminNote: 'Covers landforms of Africa, climate zones, natural resource base, and geospatial information.',
+        chapters: [
+          'Unit 1: Landforms of Africa',
+          'Unit 2: Climate of Africa',
+          'Unit 3: Natural Resource Base of Africa',
+          'Unit 4: Population of Africa',
+          'Unit 5: Major Economic and Cultural Activities in Africa',
+          'Unit 6: Human-Natural Environment Interactions',
+          'Unit 7: Geographic Issues and Public Concerns in Africa',
+          'Unit 8: Geospatial Information and Data Processing'
+        ]
+      },
+      {
+        id: 'hist-10',
+        code: 'HIST-10',
+        subject: 'History',
+        stream: 'SOCIAL',
+        unitsCount: 9,
+        moePortalUrl: 'https://moe.gov.et',
+        customPdfUrl: '',
+        resourceLabel: 'Official MoE Portal Reference (Direct PDF Pending Admin Upload)',
+        adminNote: 'Examines modern world history alongside 19th and 20th-century Ethiopian history.',
+        chapters: [
+          'Unit 1: Development of Capitalism and Nationalism (1815–1914)',
+          'Unit 2: Africa and the Colonial Experience (1880s–1960s)',
+          'Unit 3: Social, Economic and Political Developments in Ethiopia (Mid-19th C. to 1941)',
+          'Unit 4: Society and Politics in the Age of World Wars (1914–1945)',
+          'Unit 5: Global and Regional Developments Since 1945',
+          'Unit 6: Ethiopia: Internal Developments and External Influences (1941–1991)',
+          'Unit 7: Africa Since the 1960s',
+          'Unit 8: Post-1991 Developments in Ethiopia',
+          'Unit 9: Indigenous Knowledge Systems and Heritages of Ethiopia'
+        ]
+      },
+      {
+        id: 'econ-10',
+        code: 'ECON-10',
+        subject: 'Economics',
+        stream: 'SOCIAL',
+        unitsCount: 8,
+        moePortalUrl: 'https://moe.gov.et',
+        customPdfUrl: '',
+        resourceLabel: 'Official MoE Portal Reference (Direct PDF Pending Admin Upload)',
+        adminNote: 'Introduces microeconomic consumer/firm theories, market structures, and macroeconomic indicators.',
+        chapters: [
+          'Unit 1: Theory of Consumer Behaviour',
+          'Unit 2: Theories of Demand and Supply',
+          'Unit 3: Theories of Production and Cost',
+          'Unit 4: Market Structure',
+          'Unit 5: Banking and Finance',
+          'Unit 6: Economic Growth',
+          'Unit 7: The Ethiopian Economy',
+          'Unit 8: Business Startups and Innovation'
+        ]
+      },
+      {
+        id: 'cit-10',
+        code: 'CITZ-10',
+        subject: 'Citizenship Education',
+        stream: 'SOCIAL',
+        unitsCount: 8,
+        moePortalUrl: 'https://moe.gov.et',
+        customPdfUrl: '',
+        resourceLabel: 'Official MoE Portal Reference (Direct PDF Pending Admin Upload)',
+        adminNote: 'Covers democracy, constitutionalism, human rights, digital citizenship, and conflict resolution.',
+        chapters: [
+          'Unit 1: Democracy and Democratization',
+          'Unit 2: Citizens in the Digital Technology Age',
+          'Unit 3: Understanding Good Governance',
+          'Unit 4: Peace and Indigenous Conflict Resolution Mechanisms',
+          'Unit 5: Federalism in Ethiopia',
+          'Unit 6: Human Rights',
+          'Unit 7: Patriotism',
+          'Unit 8: Globalization and Global Issues'
+        ]
+      },
+      {
+        id: 'ict-10',
+        code: 'ICT-10',
+        subject: 'Information Technology',
+        stream: 'LANGUAGE_ICT',
+        unitsCount: 6,
+        moePortalUrl: 'https://moe.gov.et',
+        customPdfUrl: '',
+        resourceLabel: 'Official MoE Portal Reference (Direct PDF Pending Admin Upload)',
+        adminNote: 'Covers computer network organization, multimedia, database management, and cyber security.',
+        chapters: [
+          'Unit 1: Organization of Files',
+          'Unit 2: Computer Network',
+          'Unit 3: Application Software',
+          'Unit 4: Image Processing and Multimedia',
+          'Unit 5: Information and Computer Security',
+          'Unit 6: Fundamentals of Programming'
+        ]
+      }
+    ];
+
+    /**
+     * Examination Archive Dataset
+     * Strictly distinguishes PAST_EXAM records from SAMPLE_PRACTICE sheets.
+     */
+    const EXAMINATION_ARCHIVE = [
+      {
+        id: 'exam-math-sample-01',
+        subject: 'Mathematics',
+        type: 'SAMPLE_PRACTICE',
+        year: 'New Curriculum',
+        topic: 'Polynomial, Exponential & Trigonometric Functions',
+        title: 'Grade 10 Mathematics — Sample Practice Paper 01 (With Answer Key)',
+        description: 'Clearly labeled sample practice paper modeled on Ethiopian Grade 10 New Curriculum Units 1–4. Includes full worked solutions.',
+        fileStatus: 'SAMPLE_VIEWABLE',
+        pdfUrl: '',
+        items: [
+          {
+            q: '1. If f(x) = 2x³ - 5x² + kx - 4 leaves a remainder of 6 when divided by (x - 2), find the value of k.',
+            options: ['A) 7', 'B) 5', 'C) 3', 'D) 9'],
+            answer: 'A) 7',
+            explanation: 'By the Remainder Theorem, f(2) = 6. Substituting x = 2: 2(8) - 5(4) + 2k - 4 = 6 → 16 - 20 + 2k - 4 = 6 → 2k - 8 = 6 → 2k = 14 → k = 7.'
+          },
+          {
+            q: '2. Solve for x: 3^(2x - 1) = 27.',
+            options: ['A) x = 1', 'B) x = 2', 'C) x = 3', 'D) x = 4'],
+            answer: 'B) x = 2',
+            explanation: 'Rewrite 27 as 3³. Then 3^(2x - 1) = 3³ → 2x - 1 = 3 → 2x = 4 → x = 2.'
+          },
+          {
+            q: '3. What is the exact value of sin(30°) + cos(60°)?',
+            options: ['A) 0.5', 'B) √3 / 2', 'C) 1', 'D) √2'],
+            answer: 'C) 1',
+            explanation: 'sin(30°) = 1/2 and cos(60°) = 1/2. Their sum is 1/2 + 1/2 = 1.'
+          }
+        ]
+      },
+      {
+        id: 'exam-phys-past-01',
+        subject: 'Physics',
+        type: 'PAST_EXAM',
+        year: '2016 E.C. (2023/24)',
+        topic: 'Vectors & Uniformly Accelerated Motion',
+        title: 'Addis Ababa Grade 10 Model Examination — Physics (Archive Record)',
+        description: 'Historical school model assessment metadata and topic index. Official scanned PDF is pending verified file upload by administration.',
+        fileStatus: 'PENDING_PDF',
+        pdfUrl: '',
+        items: []
+      },
+      {
+        id: 'exam-chem-sample-01',
+        subject: 'Chemistry',
+        type: 'SAMPLE_PRACTICE',
+        year: 'New Curriculum',
+        topic: 'Stoichiometry, Solutions & Inorganic Compounds',
+        title: 'Grade 10 Chemistry — EUEE Foundation Sample Set (With Explanations)',
+        description: 'Sample diagnostic questions connecting Grade 10 Chemistry units to Ethiopian University Entrance Examination (EUEE) concepts.',
+        fileStatus: 'SAMPLE_VIEWABLE',
+        pdfUrl: '',
+        items: [
+          {
+            q: '1. How many moles of H₂O are produced when 2 moles of C₂H₆ undergo complete combustion in excess oxygen?',
+            options: ['A) 2 moles', 'B) 4 moles', 'C) 6 moles', 'D) 8 moles'],
+            answer: 'C) 6 moles',
+            explanation: 'Balanced equation: 2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O. Therefore, 2 moles of ethane yield 6 moles of water.'
+          },
+          {
+            q: '2. Which of the following oxides is classified as an amphoteric oxide?',
+            options: ['A) Na₂O', 'B) CO₂', 'C) Al₂O₃', 'D) CaO'],
+            answer: 'C) Al₂O₃',
+            explanation: 'Aluminum oxide (Al₂O₃) reacts with both acids and bases to form salts and water, making it amphoteric.'
+          }
+        ]
+      },
+      {
+        id: 'exam-bio-past-01',
+        subject: 'Biology',
+        type: 'PAST_EXAM',
+        year: '2017 E.C. (2024/25)',
+        topic: 'Biochemical Molecules & Cell Reproduction',
+        title: 'Grade 10 First Semester Regional Assessment — Biology (Metadata Record)',
+        description: 'Indexed curriculum examination record covering Units 1–4. Original PDF awaiting administrator verification.',
+        fileStatus: 'PENDING_PDF',
+        pdfUrl: '',
+        items: []
+      },
+      {
+        id: 'exam-econ-sample-01',
+        subject: 'Economics',
+        type: 'SAMPLE_PRACTICE',
+        year: 'New Curriculum',
+        topic: 'Demand, Supply & Market Equilibrium',
+        title: 'Grade 10 Economics — Sample Practice Sheet (Units 1–4)',
+        description: 'Sample analytical questions on elasticity, production functions, and market structures with answer explanations.',
+        fileStatus: 'SAMPLE_VIEWABLE',
+        pdfUrl: '',
+        items: [
+          {
+            q: '1. If the price of teff rises by 10% and the quantity demanded decreases by 4%, the demand for teff is:',
+            options: ['A) Price Elastic', 'B) Price Inelastic', 'C) Unitary Elastic', 'D) Perfectly Elastic'],
+            answer: 'B) Price Inelastic',
+            explanation: 'Price Elasticity of Demand (PED) = |%ΔQd / %ΔP| = 4% / 10% = 0.4. Since 0.4 < 1, demand is price inelastic.'
+          },
+          {
+            q: '2. In which market structure does a single firm control the entire market supply with high barriers to entry?',
+            options: ['A) Perfect Competition', 'B) Monopolistic Competition', 'C) Oligopoly', 'D) Pure Monopoly'],
+            answer: 'D) Pure Monopoly',
+            explanation: 'A pure monopoly consists of a single seller of a unique product with blocked entry for competitors.'
+          }
+        ]
+      },
+      {
+        id: 'exam-eng-past-01',
+        subject: 'English',
+        type: 'PAST_EXAM',
+        year: '2015 E.C. (2022/23)',
+        topic: 'Grammar, Comprehension & Vocabulary',
+        title: 'Grade 10 National Standard Assessment Blueprint — English',
+        description: 'Historical assessment structure record. Official paper PDF pending upload.',
+        fileStatus: 'PENDING_PDF',
+        pdfUrl: '',
+        items: []
+      }
+    ];
+
+    /**
+     * Sample Question Bank for AI Question Center
+     * Clearly labeled as Sample Bank items until a backend AI endpoint is wired.
+     */
+    const SAMPLE_QUESTION_BANK = [
+      {
+        id: 'q-math-1',
+        subject: 'Mathematics',
+        topic: 'Unit 1: Relations and Functions',
+        difficulty: 'Foundation',
+        question: 'Given the function f(x) = 3x - 7, what is the inverse function f⁻¹(x)?',
+        options: ['(x + 7) / 3', '(x - 7) / 3', '3x + 7', '(7 - x) / 3'],
+        correctIndex: 0,
+        explanation: 'Let y = 3x - 7. Swap x and y: x = 3y - 7. Solve for y: 3y = x + 7 → y = (x + 7) / 3.'
+      },
+      {
+        id: 'q-math-2',
+        subject: 'Mathematics',
+        topic: 'Unit 3: Exponential and Logarithmic Functions',
+        difficulty: 'Standard',
+        question: 'Evaluate log₂(32) - log₃(9).',
+        options: ['2', '3', '4', '5'],
+        correctIndex: 1,
+        explanation: 'Since 2⁵ = 32, log₂(32) = 5. Since 3² = 9, log₃(9) = 2. Therefore, 5 - 2 = 3.'
+      },
+      {
+        id: 'q-math-3',
+        subject: 'Mathematics',
+        topic: 'Unit 4: Trigonometric Functions',
+        difficulty: 'Challenge',
+        question: 'If cos(θ) = 3/5 and θ is an acute angle (0° < θ < 90°), what is the value of tan(θ)?',
+        options: ['3/4', '4/5', '4/3', '5/4'],
+        correctIndex: 2,
+        explanation: 'Using sin²(θ) + cos²(θ) = 1: sin²(θ) = 1 - (3/5)² = 16/25 → sin(θ) = 4/5 (since θ is acute). Thus tan(θ) = sin(θ)/cos(θ) = (4/5)/(3/5) = 4/3.'
+      },
+      {
+        id: 'q-phys-1',
+        subject: 'Physics',
+        topic: 'Unit 1: Vector Quantities',
+        difficulty: 'Foundation',
+        question: 'Two perpendicular forces of 6 N and 8 N act simultaneously on a point object. What is the magnitude of the resultant force?',
+        options: ['2 N', '10 N', '14 N', '48 N'],
+        correctIndex: 1,
+        explanation: 'For two perpendicular vectors, R = √(F₁² + F₂²) = √(6² + 8²) = √(36 + 64) = √100 = 10 N.'
+      },
+      {
+        id: 'q-phys-2',
+        subject: 'Physics',
+        topic: 'Unit 2: Uniformly Accelerated Motion',
+        difficulty: 'Standard',
+        question: 'A car starts from rest and accelerates uniformly at 4 m/s² for 5 seconds. What distance does it cover during this time?',
+        options: ['20 m', '40 m', '50 m', '100 m'],
+        correctIndex: 2,
+        explanation: 'Using s = ut + ½at² with u = 0: s = 0 + ½(4)(5²) = 2 × 25 = 50 m.'
+      },
+      {
+        id: 'q-chem-1',
+        subject: 'Chemistry',
+        topic: 'Unit 2: Solutions',
+        difficulty: 'Standard',
+        question: 'What is the molarity of a solution prepared by dissolving 0.5 moles of NaOH in enough water to make 250 mL of solution?',
+        options: ['0.5 M', '1.0 M', '2.0 M', '4.0 M'],
+        correctIndex: 2,
+        explanation: 'Convert volume to liters: 250 mL = 0.25 L. Molarity (M) = moles / liters = 0.5 mol / 0.25 L = 2.0 M.'
+      },
+      {
+        id: 'q-chem-2',
+        subject: 'Chemistry',
+        topic: 'Unit 6: Hydrocarbons and Their Natural Sources',
+        difficulty: 'Foundation',
+        question: 'What is the general molecular formula for saturated open-chain hydrocarbons (alkanes)?',
+        options: ['CₙH₂ₙ', 'CₙH₂ₙ₊₂', 'CₙH₂ₙ₋₂', 'CₙHₙ'],
+        correctIndex: 1,
+        explanation: 'Alkanes contain only single carbon-carbon covalent bonds and follow the general formula CₙH₂ₙ₊₂.'
+      },
+      {
+        id: 'q-bio-1',
+        subject: 'Biology',
+        topic: 'Unit 4: Cell Reproduction',
+        difficulty: 'Foundation',
+        question: 'During which phase of mitosis do sister chromatids separate and move toward opposite poles of the cell?',
+        options: ['Prophase', 'Metaphase', 'Anaphase', 'Telophase'],
+        correctIndex: 2,
+        explanation: 'During Anaphase, centromeres split and spindle fibers pull sister chromatids toward opposite poles.'
+      },
+      {
+        id: 'q-bio-2',
+        subject: 'Biology',
+        topic: 'Unit 3: Biochemical Molecules',
+        difficulty: 'Standard',
+        question: 'Which reagent is commonly used in the laboratory to test for the presence of reducing sugars such as glucose?',
+        options: ['Biuret reagent', 'Benedict’s solution', 'Iodine solution', 'Sudan III stain'],
+        correctIndex: 1,
+        explanation: 'Benedict’s solution changes color from blue to brick-red precipitate when heated in the presence of reducing sugars.'
+      },
+      {
+        id: 'q-ict-1',
+        subject: 'Information Technology',
+        topic: 'Unit 2: Computer Network',
+        difficulty: 'Foundation',
+        question: 'Which networking device forwards data packets between different computer networks based on IP addresses?',
+        options: ['Hub', 'Repeater', 'Router', 'Modem'],
+        correctIndex: 2,
+        explanation: 'A router operates at the Network Layer (Layer 3) and directs data packets between distinct networks using IP addresses.'
+      },
+      {
+        id: 'q-geo-1',
+        subject: 'Geography',
+        topic: 'Unit 1: Landforms of Africa',
+        difficulty: 'Standard',
+        question: 'Which geological process primarily formed the Great East African Rift Valley?',
+        options: ['Glacial erosion', 'Tensional tectonic forces and faulting', 'Wind deposition', 'River meandering'],
+        correctIndex: 1,
+        explanation: 'The East African Rift System was formed by tensional tectonic forces pulling the continental crust apart, causing normal faulting.'
+      }
+    ];
+
+    /**
+     * ========================================================================
+     * MODULE 2: BACKEND-READY AI SERVICE ADAPTER (HayoAIService)
+     * ========================================================================
+     * Clean abstraction layer. Currently serves from SAMPLE_QUESTION_BANK without
+     * any frontend API keys. In Stage 2, configure `endpointUrl` to point to a
+     * secure server proxy (e.g., `/api/v1/grade10/questions`).
+     */
+    class HayoAIService {
+      constructor() {
+        this.endpointUrl = null; // Intentionally null in Stage 1 (No private keys in frontend)
+        this.isLiveConnected = false;
+      }
+
+      async fetchQuestions({ subject, topic, difficulty }) {
+        // Future Stage 2 hook:
+        if (this.isLiveConnected && this.endpointUrl) {
+          const response = await fetch(this.endpointUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ grade: 10, curriculum: 'ET_NEW', subject, topic, difficulty })
+          });
+          if (!response.ok) throw new Error('Backend AI service unreachable');
+          return await response.json();
+        }
+
+        // Stage 1 Transparent Sample Bank Filtering
+        let pool = SAMPLE_QUESTION_BANK.filter(q => {
+          const matchSub = subject === 'ALL' || q.subject === subject;
+          const matchTop = topic === 'ALL' || q.topic === topic;
+          const matchDiff = difficulty === 'ALL' || q.difficulty === difficulty;
+          return matchSub && matchTop && matchDiff;
+        });
+
+        // Fallback to subject pool if specific topic/difficulty combo has 0 items
+        if (pool.length === 0 && subject !== 'ALL') {
+          pool = SAMPLE_QUESTION_BANK.filter(q => q.subject === subject);
+        }
+        if (pool.length === 0) {
+          pool = [...SAMPLE_QUESTION_BANK];
+        }
+
+        // Shuffle copy of pool
+        return pool
+          .map(item => ({ item, sort: Math.random() }))
+          .sort((a, b) => a.sort - b.sort)
+          .map(({ item }) => item);
+      }
+    }
+
+    /**
+     * ========================================================================
+     * MODULE 3: APPLICATION STATE & LOCAL STORAGE PERSISTENCE
+     * ========================================================================
+     */
+    const STORAGE_KEYS = {
+      TEXTBOOKS: 'hayo_g10_textbooks_v1',
+      LEADERBOARD: 'hayo_g10_local_lb_v1'
+    };
+
+    const appState = {
+      currentRoute: 'home',
+      textbooks: loadTextbooks(),
+      aiService: new HayoAIService(),
+      quiz: {
+        mode: 'practice', // 'practice' | 'challenge'
+        questions: [],
+        currentIndex: 0,
+        score: 0,
+        answered: false,
+        timerSeconds: 90,
+        timerInterval: null,
+        active: false
+      },
+      leaderboard: loadLeaderboard()
+    };
+
+    function loadTextbooks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.TEXTBOOKS);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {
+        console.warn('LocalStorage unavailable, using default curriculum dataset.', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_TEXTBOOKS));
+    }
+
+    function saveTextbooks() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.TEXTBOOKS, JSON.stringify(appState.textbooks));
+      } catch (e) {
+        console.warn('Unable to persist textbook updates locally.', e);
+      }
+    }
+
+    function loadLeaderboard() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.LEADERBOARD);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.warn('LocalStorage leaderboard read error.', e);
+      }
+      return [
+        { alias: 'Selam_G10 (Sample)', subject: 'Mathematics', score: 30, total: 30 },
+        { alias: 'Dawit_ETH (Sample)', subject: 'Physics', score: 20, total: 20 }
+      ];
+    }
+
+    function saveLeaderboard() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.LEADERBOARD, JSON.stringify(appState.leaderboard));
+      } catch (e) {
+        console.warn('Unable to save local leaderboard.', e);
+      }
+    }
+
+    /**
+     * ========================================================================
+     * MODULE 4: UI HELPERS (Toasts, Modals, Navigation)
+     * ========================================================================
+     */
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        toast.style.transition = 'all 200ms ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 3200);
+    }
+
+    function openModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.add('open');
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.remove('open');
+    }
+
+    function navigateTo(route) {
+      const validRoutes = ['home', 'library', 'archive', 'ai-center'];
+      const target = validRoutes.includes(route) ? route : 'home';
+      appState.currentRoute = target;
+
+      // Toggle views
+      document.querySelectorAll('.page-view').forEach(view => {
+        view.classList.toggle('active', view.id === `view-${target}`);
+      });
+
+      // Update active nav links
+      document.querySelectorAll('[data-route]').forEach(link => {
+        if (link.classList.contains('nav-link')) {
+          link.classList.toggle('active', link.getAttribute('data-route') === target);
+        }
+      });
+
+      // Close mobile drawer if open
+      const drawer = document.getElementById('mobileDrawer');
+      const toggleBtn = document.getElementById('mobileMenuToggle');
+      drawer.classList.remove('open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * ========================================================================
+     * MODULE 5: PILLAR 1 RENDERING & ADMIN RESOURCE MANAGER
+     * ========================================================================
+     */
+    function renderTextbookLibrary() {
+      const grid = document.getElementById('subjectsGrid');
+      const query = document.getElementById('libSearchInput').value.trim().toLowerCase();
+      const stream = document.getElementById('libStreamFilter').value;
+      const status = document.getElementById('libStatusFilter').value;
+
+      const filtered = appState.textbooks.filter(book => {
+        const matchesStream = stream === 'ALL' || book.stream === stream;
+        const hasDirectLink = Boolean(book.customPdfUrl && book.customPdfUrl.trim());
+        const matchesStatus =
+          status === 'ALL' ||
+          (status === 'LINKED' && hasDirectLink) ||
+          (status === 'PORTAL' && !hasDirectLink);
+
+        const matchesQuery =
+          !query ||
+          book.subject.toLowerCase().includes(query) ||
+          book.code.toLowerCase().includes(query) ||
+          book.chapters.some(ch => ch.toLowerCase().includes(query));
+
+        return matchesStream && matchesStatus && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="glass-card" style="grid-column:1/-1;padding:2rem;text-align:center;">
+            <p style="color:var(--text-secondary);">No Grade 10 subjects or chapters matched your filter criteria.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(book => {
+        const hasPdf = Boolean(book.customPdfUrl && book.customPdfUrl.trim());
+        const statusBadge = hasPdf
+          ? `<span class="badge badge-emerald">✓ PDF / Link Linked</span>`
+          : `<span class="badge badge-amber">MoE Portal Only</span>`;
+
+        const previewChapters = book.chapters.slice(0, 3).map((ch, idx) => `
+          <li>
+            <span class="unit-pill">U${idx + 1}</span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(ch.replace(/^Unit \d+:\s*/, ''))}</span>
+          </li>
+        `).join('');
+
+        return `
+          <article class="glass-card subject-card">
+            <div>
+              <div class="subject-top">
+                <div>
+                  <div class="subject-code">${escapeHtml(book.code)} • ${book.unitsCount} UNITS</div>
+                  <h3 class="subject-title">${escapeHtml(book.subject)}</h3>
+                </div>
+                ${statusBadge}
+              </div>
+
+              <div class="chapter-preview" style="margin-top:0.95rem;">
+                <div class="chapter-preview-title">
+                  <span>CURRICULUM CHAPTERS</span>
+                  <span>+${Math.max(0, book.chapters.length - 3)} more</span>
+                </div>
+                <ul class="chapter-mini-list">
+                  ${previewChapters}
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openSubjectDetail('${book.id}')">
+                View All ${book.unitsCount} Chapters
+              </button>
+              ${hasPdf
+                ? `<a href="${escapeHtml(book.customPdfUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-cyan btn-sm">Open PDF ↗</a>`
+                : `<a href="${escapeHtml(book.moePortalUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">MoE Portal ↗</a>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openSubjectDetail(subjectId) {
+      const book = appState.textbooks.find(b => b.id === subjectId);
+      if (!book) return;
+
+      const hasPdf = Boolean(book.customPdfUrl && book.customPdfUrl.trim());
+      document.getElementById('subjectModalCode').textContent = `${book.code} • Ethiopian Grade 10 New Curriculum`;
+      document.getElementById('subjectModalTitle').textContent = `${book.subject} — Complete Unit Outline`;
+
+      const chaptersHtml = book.chapters.map(ch => `
+        <li style="padding:0.65rem 0.85rem;background:rgba(7,11,25,0.65);border:1px solid var(--border-subtle);border-radius:8px;font-size:0.9rem;">
+          ${escapeHtml(ch)}
+        </li>
+      `).join('');
+
+      document.getElementById('subjectModalBody').innerHTML = `
+        <div style="padding:0.95rem;border-radius:12px;background:rgba(6,182,212,0.08);border:1px solid var(--border-cyan);margin-bottom:1.15rem;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;">
+            <strong style="font-size:0.92rem;">Resource Availability Status</strong>
+            ${hasPdf ? '<span class="badge badge-emerald">Direct Resource Linked</span>' : '<span class="badge badge-amber">Official File Pending Admin Upload</span>'}
+          </div>
+          <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:0.75rem;">
+            ${escapeHtml(book.resourceLabel)} — ${escapeHtml(book.adminNote || '')}
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            ${hasPdf
+              ? `<a href="${escapeHtml(book.customPdfUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View / Download Linked Textbook ↗</a>`
+              : `<button class="btn btn-secondary btn-sm" onclick="closeModal('subjectModal');openAdminForSubject('${book.id}')">+ Admin: Attach Textbook PDF URL</button>`
+            }
+            <a href="${escapeHtml(book.moePortalUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-cyan btn-sm">Visit MoE Ethiopia Portal ↗</a>
+          </div>
+        </div>
+
+        <h4 style="font-size:0.86rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-secondary);margin-bottom:0.65rem;">
+          Official Curriculum Chapters (${book.chapters.length} Units)
+        </h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;">
+          ${chaptersHtml}
+        </ul>
+      `;
+
+      openModal('subjectModal');
+    }
+
+    function populateAdminForm(subjectId) {
+      const select = document.getElementById('adminSubjectSelect');
+      select.innerHTML = appState.textbooks
+        .map(b => `<option value="${b.id}">${escapeHtml(b.subject)} (${escapeHtml(b.code)})</option>`)
+        .join('');
+
+      if (subjectId) select.value = subjectId;
+      syncAdminFieldsWithSelection();
+    }
+
+    function syncAdminFieldsWithSelection() {
+      const selectedId = document.getElementById('adminSubjectSelect').value;
+      const book = appState.textbooks.find(b => b.id === selectedId);
+      if (!book) return;
+      document.getElementById('adminPdfUrlInput').value = book.customPdfUrl || '';
+      document.getElementById('adminResourceLabelInput').value = book.resourceLabel || '';
+      document.getElementById('adminNoteInput').value = book.adminNote || '';
+    }
+
+    function openAdminForSubject(subjectId) {
+      populateAdminForm(subjectId);
+      openModal('adminModal');
+    }
+
+    /**
+     * ========================================================================
+     * MODULE 6: PILLAR 2 — EXAMINATION ARCHIVE RENDERING
+     * ========================================================================
+     */
+    function initExamFilters() {
+      const subjectSelect = document.getElementById('examSubjectFilter');
+      const subjects = [...new Set(EXAMINATION_ARCHIVE.map(e => e.subject))];
+      subjects.forEach(sub => {
+        const opt = document.createElement('option');
+        opt.value = sub;
+        opt.textContent = sub;
+        subjectSelect.appendChild(opt);
+      });
+    }
+
+    function renderExaminationArchive() {
+      const grid = document.getElementById('examGrid');
+      const query = document.getElementById('examSearchInput').value.trim().toLowerCase();
+      const subject = document.getElementById('examSubjectFilter').value;
+      const type = document.getElementById('examTypeFilter').value;
+      const year = document.getElementById('examYearFilter').value;
+
+      const filtered = EXAMINATION_ARCHIVE.filter(item => {
+        const matchSub = subject === 'ALL' || item.subject === subject;
+        const matchType = type === 'ALL' || item.type === type;
+        const matchYear = year === 'ALL' || item.year === year;
+        const matchQuery =
+          !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.topic.toLowerCase().includes(query) ||
+          item.subject.toLowerCase().includes(query);
+        return matchSub && matchType && matchYear && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="glass-card" style="grid-column:1/-1;padding:2rem;text-align:center;">
+            <p style="color:var(--text-secondary);">No examination records or sample practice sets matched your filters.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(exam => {
+        const typeBadge = exam.type === 'PAST_EXAM'
+          ? `<span class="badge badge-violet">Past Exam Record</span>`
+          : `<span class="badge badge-cyan">Sample Practice Set</span>`;
+
+        const fileBadge = exam.fileStatus === 'SAMPLE_VIEWABLE'
+          ? `<span class="badge badge-emerald">Answer Key Included</span>`
+          : `<span class="badge badge-amber">Official PDF Pending</span>`;
+
+        return `
+          <article class="glass-card exam-card">
+            <div>
+              <div class="exam-meta">
+                ${typeBadge}
+                <span class="badge badge-muted">${escapeHtml(exam.subject)}</span>
+                <span class="badge badge-muted">${escapeHtml(exam.year)}</span>
+                ${fileBadge}
+              </div>
+              <h3 class="exam-title">${escapeHtml(exam.title)}</h3>
+              <p style="font-size:0.8rem;color:var(--cyan-bright);margin-bottom:0.4rem;">Topic Focus: ${escapeHtml(exam.topic)}</p>
+              <p class="exam-desc">${escapeHtml(exam.description)}</p>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm" onclick="openExamViewer('${exam.id}')">
+                ${exam.fileStatus === 'SAMPLE_VIEWABLE' ? 'View Sample Questions & Key' : 'Inspect Archive Record'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openExamViewer(examId) {
+      const exam = EXAMINATION_ARCHIVE.find(e => e.id === examId);
+      if (!exam) return;
+
+      const typeLabel = exam.type === 'PAST_EXAM' ? 'Past Examination Record' : 'Sample Practice Set (Non-Historical)';
+      document.getElementById('examModalBadges').innerHTML = `
+        <span class="badge ${exam.type === 'PAST_EXAM' ? 'badge-violet' : 'badge-cyan'}">${typeLabel}</span>
+        <span class="badge badge-muted">${escapeHtml(exam.subject)} • ${escapeHtml(exam.year)}</span>
+      `;
+      document.getElementById('examModalTitle').textContent = exam.title;
+
+      if (exam.fileStatus !== 'SAMPLE_VIEWABLE' || exam.items.length === 0) {
+        document.getElementById('examModalBody').innerHTML = `
+          <div style="padding:1.15rem;border-radius:12px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.35);">
+            <strong style="color:#FCD34D;display:block;margin-bottom:0.4rem;">Official PDF Not Yet Attached</strong>
+            <p style="font-size:0.9rem;color:#E2E8F0;margin-bottom:0.75rem;">
+              In accordance with HAYO Academic Hub's transparency policy, we do not generate fake historical exam PDFs. This record indexes the <strong>${escapeHtml(exam.subject)} (${escapeHtml(exam.year)})</strong> curriculum scope: <em>${escapeHtml(exam.topic)}</em>.
+            </p>
+            <button class="btn btn-outline-cyan btn-sm" onclick="closeModal('examModal');navigateTo('ai-center');">
+              Practice Related Sample Questions in AI Center →
+            </button>
+          </div>
+        `;
+      } else {
+        const questionsHtml = exam.items.map(item => `
+          <div style="padding:1rem;border-radius:12px;background:rgba(7,11,25,0.72);border:1px solid var(--border-subtle);margin-bottom:0.9rem;">
+            <p style="font-weight:600;margin-bottom:0.6rem;">${escapeHtml(item.q)}</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.4rem;font-size:0.86rem;color:#CBD5E1;margin-bottom:0.75rem;">
+              ${item.options.map(opt => `<span>${escapeHtml(opt)}</span>`).join('')}
+            </div>
+            <details style="font-size:0.86rem;color:var(--cyan-bright);cursor:pointer;">
+              <summary style="font-weight:600;">Show Answer Key & Explanation</summary>
+              <div style="margin-top:0.5rem;padding:0.65rem;border-radius:8px;background:rgba(6,182,212,0.1);color:#F8FAFC;">
+                <strong>Correct Answer:</strong> ${escapeHtml(item.answer)}<br />
+                <span style="color:#CBD5E1;">${escapeHtml(item.explanation)}</span>
+              </div>
+            </details>
+          </div>
+        `).join('');
+
+        document.getElementById('examModalBody').innerHTML = `
+          <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:1rem;">
+            <strong>Label:</strong> Sample Practice Paper prepared for Ethiopian Grade 10 study. Click any question's answer key below to review solutions.
+          </p>
+          ${questionsHtml}
+        `;
+      }
+
+      openModal('examModal');
+    }
+
+    /**
+     * ========================================================================
+     * MODULE 7: PILLAR 3 — AI QUESTION CENTER & LOCAL LEADERBOARD
+     * ========================================================================
+     */
+    function initQuestionCenterControls() {
+      const subSelect = document.getElementById('quizSubjectSelect');
+      const subjects = ['ALL', ...new Set(SAMPLE_QUESTION_BANK.map(q => q.subject))];
+      subSelect.innerHTML = subjects
+        .map(s => `<option value="${s}">${s === 'ALL' ? 'All Available Subjects' : s}</option>`)
+        .join('');
+
+      updateTopicOptions();
+      renderLeaderboard();
+      renderQuizIdleState();
+    }
+
+    function updateTopicOptions() {
+      const selectedSub = document.getElementById('quizSubjectSelect').value;
+      const topicSelect = document.getElementById('quizTopicSelect');
+      const relevant = SAMPLE_QUESTION_BANK.filter(q => selectedSub === 'ALL' || q.subject === selectedSub);
+      const topics = ['ALL', ...new Set(relevant.map(q => q.topic))];
+
+      topicSelect.innerHTML = topics
+        .map(t => `<option value="${escapeHtml(t)}">${t === 'ALL' ? 'All Curriculum Topics' : escapeHtml(t)}</option>`)
+        .join('');
+    }
+
+    function renderQuizIdleState() {
+      const stage = document.getElementById('quizStage');
+      stage.innerHTML = `
+        <div style="text-align:center;padding:1.75rem 0.75rem;">
+          <span class="badge badge-cyan" style="margin-bottom:0.65rem;">Sample Question Bank Ready</span>
+          <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:0.45rem;">Configure & Launch Your Practice Session</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);max-width:52ch;margin:0 auto 1.25rem;">
+            Choose a Grade 10 subject, curriculum topic, and difficulty above. Use <strong>Practice Mode</strong> for untimed learning or <strong>Timed Challenge</strong> to test speed and accuracy.
+          </p>
+          <button class="btn btn-primary" onclick="startQuizSession()">Launch Quick Practice Now</button>
+        </div>
+      `;
+    }
+
+    async function startQuizSession() {
+      clearInterval(appState.quiz.timerInterval);
+
+      const subject = document.getElementById('quizSubjectSelect').value;
+      const topic = document.getElementById('quizTopicSelect').value;
+      const difficulty = document.getElementById('quizDifficultySelect').value;
+
+      const questions = await appState.aiService.fetchQuestions({ subject, topic, difficulty });
+
+      appState.quiz = {
+        mode: appState.quiz.mode,
+        questions: questions.slice(0, 5), // Concise 5-question session
+        currentIndex: 0,
+        score: 0,
+        answered: false,
+        timerSeconds: 90,
+        timerInterval: null,
+        active: true
+      };
+
+      if (appState.quiz.mode === 'challenge') {
+        appState.quiz.timerInterval = setInterval(() => {
+          appState.quiz.timerSeconds -= 1;
+          const timerEl = document.getElementById('quizTimerDisplay');
+          if (timerEl) timerEl.textContent = `⏱ ${appState.quiz.timerSeconds}s`;
+
+          if (appState.quiz.timerSeconds <= 0) {
+            clearInterval(appState.quiz.timerInterval);
+            finishQuizSession(true);
+          }
+        }, 1000);
+      }
+
+      renderActiveQuestion();
+    }
+
+    function renderActiveQuestion() {
+      const stage = document.getElementById('quizStage');
+      const { questions, currentIndex, score, mode, timerSeconds } = appState.quiz;
+      const q = questions[currentIndex];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      stage.innerHTML = `
+        <div class="quiz-hud">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+            <span class="badge badge-violet">Question ${currentIndex + 1} of ${questions.length}</span>
+            <span class="badge badge-muted">${escapeHtml(q.subject)} • ${escapeHtml(q.difficulty)}</span>
+            <span class="badge badge-amber">Sample Bank</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.65rem;">
+            <span style="font-family:var(--font-mono);font-size:0.88rem;color:var(--cyan-bright);font-weight:700;">Score: ${score}</span>
+            ${mode === 'challenge' ? `<span id="quizTimerDisplay" class="timer-pill">⏱ ${timerSeconds}s</span>` : ''}
+          </div>
+        </div>
+
+        <p style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:0.35rem;">${escapeHtml(q.topic)}</p>
+        <div class="question-text">${escapeHtml(q.question)}</div>
+
+        <div class="options-stack" id="quizOptionsStack">
+          ${q.options.map((opt, idx) => `
+            <button type="button" class="option-btn" onclick="submitQuizAnswer(${idx})">
+              <span class="option-letter">${letters[idx]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="quizFeedbackArea"></div>
+      `;
+    }
+
+    function submitQuizAnswer(selectedIdx) {
+      if (appState.quiz.answered) return;
+      appState.quiz.answered = true;
+
+      const q = appState.quiz.questions[appState.quiz.currentIndex];
+      const isCorrect = selectedIdx === q.correctIndex;
+      if (isCorrect) {
+        appState.quiz.score += 10;
+      }
+
+      const optionBtns = document.querySelectorAll('#quizOptionsStack .option-btn');
+      optionBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) btn.classList.add('correct');
+        if (idx === selectedIdx && !isCorrect) btn.classList.add('wrong');
+      });
+
+      const isLast = appState.quiz.currentIndex >= appState.quiz.questions.length - 1;
+      const feedbackArea = document.getElementById('quizFeedbackArea');
+      feedbackArea.innerHTML = `
+        <div class="explanation-box">
+          <div style="font-weight:700;margin-bottom:0.3rem;color:${isCorrect ? '#6EE7B7' : '#FDA4AF'};">
+            ${isCorrect ? '✓ Correct (+10 pts)' : '✕ Incorrect — Review the Solution Below'}
+          </div>
+          <p style="color:#E2E8F0;margin-bottom:0.85rem;">${escapeHtml(q.explanation)}</p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="${isLast ? 'finishQuizSession(false)' : 'nextQuizQuestion()'}">
+            ${isLast ? 'Complete Session & View Summary' : 'Next Question →'}
+          </button>
+        </div>
+      `;
+    }
+
+    function nextQuizQuestion() {
+      appState.quiz.currentIndex += 1;
+      appState.quiz.answered = false;
+      renderActiveQuestion();
+    }
+
+    function finishQuizSession(timedOut) {
+      clearInterval(appState.quiz.timerInterval);
+      appState.quiz.active = false;
+
+      const { score, questions, mode } = appState.quiz;
+      const maxScore = questions.length * 10;
+      const subjectLabel = document.getElementById('quizSubjectSelect').value === 'ALL'
+        ? 'Mixed Grade 10'
+        : document.getElementById('quizSubjectSelect').value;
+
+      if (mode === 'challenge') {
+        const aliasInput = document.getElementById('studentAliasInput').value.trim() || 'Grade10_Scholar';
+        appState.leaderboard.push({
+          alias: aliasInput,
+          subject: subjectLabel,
+          score,
+          total: maxScore
+        });
+        appState.leaderboard.sort((a, b) => (b.score / b.total) - (a.score / a.total) || b.score - a.score);
+        appState.leaderboard = appState.leaderboard.slice(0, 7);
+        saveLeaderboard();
+        renderLeaderboard();
+      }
+
+      const stage = document.getElementById('quizStage');
+      stage.innerHTML = `
+        <div style="text-align:center;padding:1.25rem 0.5rem;">
+          <span class="badge ${timedOut ? 'badge-amber' : 'badge-emerald'}" style="margin-bottom:0.6rem;">
+            ${timedOut ? 'Time Expired' : 'Session Completed'}
+          </span>
+          <h3 style="font-size:1.45rem;font-weight:800;margin-bottom:0.35rem;">
+            Final Score: <span class="gradient-text">${score} / ${maxScore}</span>
+          </h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.25rem;">
+            ${mode === 'challenge'
+              ? 'Your Timed Challenge score has been recorded on the Local Device Leaderboard.'
+              : 'Practice session finished. Switch to Timed Challenge Mode to record scores on the local leaderboard.'}
+          </p>
+          <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="startQuizSession()">Practice Another Set</button>
+            <button class="btn btn-secondary" onclick="navigateTo('library')">Review Textbook Chapters</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLeaderboard() {
+      const list = document.getElementById('leaderboardList');
+      if (appState.leaderboard.length === 0) {
+        list.innerHTML = `<p style="font-size:0.84rem;color:var(--text-muted);padding:0.75rem 0;">No local challenge scores recorded yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = appState.leaderboard.map((entry, idx) => `
+        <div class="lb-item">
+          <div style="display:flex;align-items:center;gap:0.55rem;min-width:0;">
+            <span class="lb-rank">#${idx + 1}</span>
+            <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              <div style="font-weight:600;">${escapeHtml(entry.alias)}</div>
+              <div style="font-size:0.74rem;color:var(--text-secondary);">${escapeHtml(entry.subject)}</div>
+            </div>
+          </div>
+          <span style="font-family:var(--font-mono);font-weight:700;color:var(--cyan-bright);flex-shrink:0;">
+            ${entry.score}/${entry.total}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * Security Helper: Prevents XSS when rendering user/admin strings
+     */
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * ========================================================================
+     * MODULE 8: INITIALIZATION & EVENT WIRING
+     * ========================================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Navigation click handlers
+      document.querySelectorAll('[data-route]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const route = el.getAttribute('data-route');
+          navigateTo(route);
+        });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            navigateTo(el.getAttribute('data-route'));
+          }
+        });
+      });
+
+      // Mobile menu toggle
+      const mobileToggle = document.getElementById('mobileMenuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // 2. Modal close buttons & backdrop click
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      // 3. Pillar 1: Textbook Library listeners
+      renderTextbookLibrary();
+      document.getElementById('libSearchInput').addEventListener('input', renderTextbookLibrary);
+      document.getElementById('libStreamFilter').addEventListener('change', renderTextbookLibrary);
+      document.getElementById('libStatusFilter').addEventListener('change', renderTextbookLibrary);
+
+      document.getElementById('openAdminModalBtn').addEventListener('click', () => {
+        populateAdminForm();
+        openModal('adminModal');
+      });
+
+      document.getElementById('adminSubjectSelect').addEventListener('change', syncAdminFieldsWithSelection);
+
+      document.getElementById('adminResourceForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const subjectId = document.getElementById('adminSubjectSelect').value;
+        const pdfUrl = document.getElementById('adminPdfUrlInput').value.trim();
+        const label = document.getElementById('adminResourceLabelInput').value.trim();
+        const note = document.getElementById('adminNoteInput').value.trim();
+
+        const targetBook = appState.textbooks.find(b => b.id === subjectId);
+        if (targetBook) {
+          targetBook.customPdfUrl = pdfUrl;
+          targetBook.resourceLabel = label || (pdfUrl ? 'Administrator Linked Textbook Resource' : 'Official MoE Portal Reference (Direct PDF Pending Admin Upload)');
+          targetBook.adminNote = note;
+          saveTextbooks();
+          renderTextbookLibrary();
+          closeModal('adminModal');
+          showToast(`Updated textbook resource link for ${targetBook.subject}.`);
+        }
+      });
+
+      document.getElementById('resetAdminDefaultsBtn').addEventListener('click', () => {
+        appState.textbooks = JSON.parse(JSON.stringify(DEFAULT_TEXTBOOKS));
+        saveTextbooks();
+        populateAdminForm();
+        renderTextbookLibrary();
+        showToast('Textbook resource links restored to default state.');
+      });
+
+      // 4. Pillar 2: Examination Archive listeners
+      initExamFilters();
+      renderExaminationArchive();
+      document.getElementById('examSearchInput').addEventListener('input', renderExaminationArchive);
+      document.getElementById('examSubjectFilter').addEventListener('change', renderExaminationArchive);
+      document.getElementById('examTypeFilter').addEventListener('change', renderExaminationArchive);
+      document.getElementById('examYearFilter').addEventListener('change', renderExaminationArchive);
+
+      // 5. Pillar 3: AI Question Center listeners
+      initQuestionCenterControls();
+      document.getElementById('quizSubjectSelect').addEventListener('change', updateTopicOptions);
+      document.getElementById('startQuizBtn').addEventListener('click', startQuizSession);
+
+      const modePracticeBtn = document.getElementById('modePracticeBtn');
+      const modeChallengeBtn = document.getElementById('modeChallengeBtn');
+
+      modePracticeBtn.addEventListener('click', () => {
+        appState.quiz.mode = 'practice';
+        modePracticeBtn.classList.add('active');
+        modeChallengeBtn.classList.remove('active');
+      });
+
+      modeChallengeBtn.addEventListener('click', () => {
+        appState.quiz.mode = 'challenge';
+        modeChallengeBtn.classList.add('active');
+        modePracticeBtn.classList.remove('active');
+      });
+
+      document.getElementById('resetLeaderboardBtn').addEventListener('click', () => {
+        appState.leaderboard = [];
+        saveLeaderboard();
+        renderLeaderboard();
+        showToast('Local session leaderboard cleared.');
+      });
+    });
+  </script>
+</body>
+</html>
